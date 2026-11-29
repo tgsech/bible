@@ -100,6 +100,12 @@ export function AuthPage() {
         </button>
       </div>
 
+      {/* Only on sign-up: someone already signing in knows what their
+          account is. This is the one place it's worth saying that the
+          account reaches the church site too — the church site itself
+          no longer explains that it borrows this one. */}
+      {mode === "signup" && <p className="authSharedNote">{t("auth.sharedAccount")}</p>}
+
       <form className="authForm" onSubmit={handleSubmit}>
         {mode === "signup" && (
           <label className="authField">
